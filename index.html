@@ -3,22 +3,441 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JONNY M. x backyard GOLF — open soon</title>
-  <meta name="description" content="Indoor Golf in Bietigheim-Bissingen. Open soon." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>JONNY M. x backyard GOLF — Friends &amp; Family Season · Indoor Golf Bietigheim-Bissingen</title>
+  <meta name="description" content="Friends &amp; Family Season bei JONNY M. x backyard GOLF: Indoor-Golfsimulator mit Trackman in Bietigheim-Bissingen. Wunschtermin per WhatsApp anfragen." />
+  <link rel="stylesheet" href="fonts/inter.css" />
+  <link rel="stylesheet" href="styles.css?v=20261219b" />
+  <style>
+    /* Temporary Family & Friends page: header, logo, footer come from styles.css. */
+    html { scroll-snap-type: none !important; }
+
+    .ff-hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--header-h) + clamp(1.5rem, 5vh, 3rem)) var(--gutter) clamp(1.5rem, 5vh, 3rem);
+      color: var(--cream);
+      overflow: hidden;
+    }
+    .ff-hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+    }
+    .ff-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(25,25,25,.78) 0%, rgba(25,25,25,.45) 50%, rgba(25,25,25,.1) 100%),
+        linear-gradient(to top, rgba(25,25,25,.9) 0%, rgba(25,25,25,.35) 50%, rgba(25,25,25,.15) 100%);
+    }
+    .ff-hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      grid-template-areas: "intro card" "steps card";
+      column-gap: clamp(2rem, 5vw, 5rem);
+      row-gap: clamp(1.6rem, 4vh, 2.6rem);
+    }
+    .ff-intro { grid-area: intro; align-self: end; }
+    .ff-steps { grid-area: steps; align-self: start; }
+    .ff-card { grid-area: card; align-self: center; }
+
+    .ff-kicker {
+      margin: 0 0 1rem;
+      color: var(--sky);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+    .ff-title {
+      margin: 0 0 1.3rem;
+      font-size: clamp(2.3rem, 4.8vw, 4.4rem);
+      line-height: .95;
+      font-weight: 900;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    .ff-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .ff-lead {
+      margin: 0;
+      max-width: 32em;
+      font-size: clamp(1rem, 1.2vw, 1.12rem);
+      color: rgba(255, 248, 238, .86);
+    }
+
+    /* Steps: compact list under the intro */
+    .ff-steps-label {
+      margin: 0 0 .5rem;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .ff-steps ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-width: 32em;
+    }
+    .ff-steps li {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      column-gap: .9rem;
+      align-items: start;
+      padding: .75rem 0;
+      border-top: 1px solid rgba(255, 248, 238, .16);
+    }
+    .ff-steps li:nth-child(1) { --c: var(--sky); }
+    .ff-steps li:nth-child(2) { --c: var(--gold); }
+    .ff-steps li:nth-child(3) { --c: var(--blush); }
+    .ff-num {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--c);
+      color: var(--iron);
+      font-size: .9rem;
+      font-weight: 900;
+    }
+    .ff-steps h3 {
+      margin: .1rem 0 .1rem;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      color: var(--cream);
+    }
+    .ff-steps li p {
+      margin: 0;
+      font-size: .9rem;
+      line-height: 1.45;
+      color: rgba(255, 248, 238, .72);
+    }
+
+    /* Price band on top of the request card */
+    .ff-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .2rem .8rem;
+      margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 1.5rem;
+      padding: 1rem var(--card-pad) 1.05rem;
+      background: var(--gold);
+      border-radius: 4px 4px 0 0;
+    }
+    .ff-price strong {
+      font-size: clamp(2.1rem, 3.2vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+    .ff-price-unit {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .ff-price-note {
+      flex-basis: 100%;
+      font-size: .85rem;
+      color: var(--soft-iron);
+    }
+
+    /* Request card */
+    .ff-card {
+      background: var(--cream);
+      color: var(--iron);
+      border-radius: 4px;
+      --card-pad: clamp(1.4rem, 2.4vw, 2.2rem);
+      padding: var(--card-pad);
+    }
+    .ff-card h2 {
+      margin: 0 0 .35rem;
+      font-size: clamp(1.4rem, 2vw, 1.8rem);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+    }
+    .ff-card > p {
+      margin: 0 0 1.3rem;
+      font-size: .95rem;
+      color: var(--soft-iron);
+    }
+    .ff-fields {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: .7rem;
+      margin-bottom: 1.1rem;
+    }
+    .ff-fields label {
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .ff-fields input,
+    .ff-fields select {
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: none;
+      color: var(--iron);
+      background: #fff;
+      border: 1px solid rgba(25,25,25,.2);
+      border-radius: 4px;
+      padding: .65rem .7rem;
+      min-width: 0;
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .ff-fields input:focus,
+    .ff-fields select:focus {
+      outline: 2px solid var(--iron);
+      outline-offset: 1px;
+    }
+
+    .ff-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      width: 100%;
+      padding: 1.05rem 1.4rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--iron);
+      color: var(--cream);
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: lowercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .ff-wa svg { width: 1.4rem; height: 1.4rem; flex: none; }
+    .ff-wa:hover,
+    .ff-wa:focus-visible {
+      background: var(--green);
+      color: var(--iron);
+      transform: translateY(-2px);
+    }
+    .ff-note a { color: inherit; font-weight: 700; }
+    .ff-card > .ff-note {
+      margin: .9rem 0 0;
+      font-size: .8rem;
+      color: var(--soft-iron);
+    }
+
+    /* The shared footer is one screen tall on desktop (main page snapping); not needed here. */
+    footer { min-height: 0 !important; display: block !important; }
+    footer .palette-bar { margin-bottom: clamp(3rem, 7vh, 4.5rem) !important; }
+    footer .footer-sign { margin-bottom: 3rem !important; }
+
+    /* Short laptop screens: keep everything on one screen */
+    @media (min-width: 901px) and (max-height: 820px) {
+      .ff-title { font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 1rem; }
+      .ff-kicker { margin-bottom: .7rem; }
+      .ff-lead { font-size: 1rem; }
+      .ff-steps li { padding: .55rem 0; }
+      .ff-steps li p { font-size: .85rem; }
+      .ff-card { --card-pad: 1.5rem; }
+      .ff-price { margin-bottom: 1.1rem; padding-top: .8rem; padding-bottom: .85rem; }
+      .ff-card > p { margin-bottom: 1rem; }
+    }
+
+    @media (max-width: 900px) {
+      .ff-hero::after {
+        background: linear-gradient(to bottom, rgba(25,25,25,.55) 0%, rgba(25,25,25,.7) 45%, rgba(25,25,25,.92) 100%);
+      }
+      .ff-hero-inner {
+        grid-template-columns: 1fr;
+        grid-template-areas: "intro" "card" "steps";
+        row-gap: 2rem;
+      }
+      .ff-intro, .ff-steps, .ff-card { align-self: auto; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .ff-hero { align-items: flex-start; padding-top: calc(var(--header-h) + 1.5rem); padding-bottom: 2.5rem; }
+      .ff-fields { grid-template-columns: 1fr 1fr; }
+      .ff-fields label:first-child { grid-column: 1 / -1; }
+      .header-slogan { font-size: .9rem; }
+      .footer-bottom { flex-wrap: wrap; gap: .8rem 1.6rem; }
+    }
+  </style>
 </head>
 <body>
-  <main class="page">
-    <div class="logo" role="img" aria-label="JONNY M. x backyard GOLF">
+
+  <header class="site-header" id="site-header">
+    <a href="#top" class="logo logo--header" aria-label="JONNY M. x backyard GOLF">
       <img class="logo-jm" src="images/logo/jonny-m.png" alt="" />
       <span class="logo-x" aria-hidden="true">x</span>
-      <img class="logo-backyard-golf" src="images/logo/backyard-golf.png" alt="" />
-    </div>
-    <h1 class="headline">open soon</h1>
+      <img class="logo-backyard" src="images/logo/backyard.png" alt="" />
+      <img class="logo-golf" src="images/logo/golf.png" alt="" />
+    </a>
+    <p class="header-slogan l3" data-letter-swap aria-label="same game different place.">same game different place.</p>
+  </header>
+
+  <main id="top">
+    <section class="ff-hero">
+      <video src="images/highfive-web.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="ff-hero-inner">
+        <div class="ff-intro">
+          <p class="ff-kicker">Deine Trackman Indoor-Golflounge in Bietigheim-Bissingen</p>
+          <h1 class="ff-title">Friends &amp; Family <em>Season</em></h1>
+          <p class="ff-lead">Seid die Ersten in unserer Box! Bevor wir offiziell starten, öffnen wir in einem Testzeitraum exklusiv für Friends &amp; Family.</p>
+        </div>
+
+        <div class="ff-steps">
+          <h2 class="ff-steps-label">So läuft's</h2>
+          <ol>
+            <li>
+              <span class="ff-num">1</span>
+              <div>
+                <h3>WhatsApp schreiben</h3>
+                <p>Sagt uns Tag, Uhrzeit und wie viele ihr seid.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ff-num">2</span>
+              <div>
+                <h3>Wir bestätigen</h3>
+                <p>Persönlich, und wir sagen euch, wie ihr reinkommt.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ff-num">3</span>
+              <div>
+                <h3>Spielen</h3>
+                <p>Abschlagplatz am Trackman, Chillbereich und Barbereich. Die Box gehört euch.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="ff-card" id="ff-form" novalidate>
+          <div class="ff-price">
+            <strong>32&nbsp;€</strong>
+            <span class="ff-price-unit">pro Stunde</span>
+            <span class="ff-price-note">für die ganze Box, nicht pro Person · bis zu 8 Leute</span>
+          </div>
+          <h2>Wann wollt ihr spielen?</h2>
+          <p>Wunschtermin eintragen und per WhatsApp abschicken. Ihr könnt die Felder auch leer lassen.</p>
+          <div class="ff-fields">
+            <label>Tag
+              <input type="date" name="tag" />
+            </label>
+            <label>Uhrzeit
+              <input type="time" name="uhrzeit" step="1800" />
+            </label>
+            <label>Personen
+              <select name="personen">
+                <option value="">–</option>
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option>
+                <option>7</option><option>8</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="ff-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42a9.4 9.4 0 0 1 9.42 9.43c0 5.2-4.23 9.42-9.42 9.42m8.02-17.44A11.27 11.27 0 0 0 12.05.75C5.8.75.71 5.84.71 12.1c0 2 .52 3.95 1.52 5.67L.62 23.65l6.02-1.58a11.33 11.33 0 0 0 5.41 1.38h.01c6.25 0 11.34-5.09 11.34-11.35 0-3.03-1.18-5.88-3.33-8.03"/></svg>
+            Per WhatsApp anfragen
+          </button>
+          <p class="ff-note">Öffnet WhatsApp mit einer fertigen Nachricht an uns. Mit dem Absenden eurer Anfrage akzeptiert ihr unsere <a href="agb.html" target="_blank">AGB</a>. Infos zu WhatsApp in unserer <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>.</p>
+        </form>
+      </div>
+    </section>
   </main>
-  <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <footer id="kontakt">
+    <div class="palette-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="footer-sign logo logo--stacked" role="img" aria-label="JONNY M. x backyard GOLF">
+        <img class="logo-jm" src="images/logo/jonny-m.png" alt="" />
+        <span class="logo-x" aria-hidden="true">x</span>
+        <img class="logo-backyard-golf" src="images/logo/backyard-golf.png" alt="" />
+      </div>
+      <div class="footer-grid">
+        <div>
+          <h4>Adresse</h4>
+          <p>Otto-Konz-Straße 12</p>
+          <p>74321 Bietigheim-Bissingen</p>
+          <p>Direkt an der B27</p>
+        </div>
+        <div>
+          <h4>Öffnungszeiten</h4>
+          <p>Termine nach Absprache</p>
+          <p>per WhatsApp</p>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <a href="#" data-wa-link>WhatsApp</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+      <section class="footer-imprint" id="impressum" aria-labelledby="impressum-title">
+        <h4 id="impressum-title">Impressum</h4>
+        <div class="footer-imprint-grid">
+          <p>backyard Golf GbR<br />Otto-Konz-Str. 12<br />74321 Bietigheim-Bissingen</p>
+          <p>Vertreten durch die Gesellschafter:<br />Atréju Béla Britsch<br />Cosmo-Mauro Britsch</p>
+          <p>Kontakt:<br />Telefon: <a href="tel:+4917683087684">017683087684</a><br />E-Mail: <a href="mailto:kontakt@backyard-golf.de">kontakt@backyard-golf.de</a></p>
+        </div>
+      </section>
+      <div class="footer-bottom">
+        <span>© 2026 <span class="brand">JONNY M. x backyard GOLF</span></span>
+        <span class="footer-links"><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Otto-Konz-Stra%C3%9Fe+12%2C+74321+Bietigheim-Bissingen" target="_blank" rel="noopener">Route planen</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261111a"></script>
+  <script>
+    // WhatsApp-Nummer: internationales Format, nur Ziffern, ohne + und ohne führende 0.
+    const WA_NUMBER = "4915734485555";
+
+    const waUrl = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    const baseText = "Hi! Ich würde gerne bei JONNY M. x backyard GOLF spielen.";
+    // Every request carries the AGB acceptance, so it is on record in the chat.
+    const agbText = "Mit dieser Anfrage akzeptiere ich die AGB von backyard Golf inklusive Hausordnung und Sicherheitsregeln.";
+
+    document.querySelectorAll("[data-wa-link]").forEach((a) => {
+      a.href = waUrl(baseText + "\n\n" + agbText);
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+
+    document.getElementById("ff-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const tag = form.tag.value;
+      const zeit = form.uhrzeit.value;
+      const personen = form.personen.value;
+
+      const lines = [baseText];
+      if (tag) {
+        const d = new Date(tag + "T00:00");
+        lines.push("Tag: " + d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }));
+      }
+      if (zeit) lines.push("Uhrzeit: " + zeit + " Uhr");
+      if (personen) lines.push("Personen: " + personen);
+      if (lines.length === 1) lines.push("Wann hättet ihr Zeit?");
+      lines.push("", agbText);
+
+      window.open(waUrl(lines.join("\n")), "_blank", "noopener");
+    });
+  </script>
 </body>
 </html>

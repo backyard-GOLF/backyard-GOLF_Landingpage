@@ -1,89 +1,1911 @@
-/* CI colours from the brandbook (backyardGOLFxJonnyM styleguide) */
 :root {
-  --cream: #FFF8EE;
+  --cream: #fff8ee;
   --iron: #191919;
-  --gold: #F6E3A1;
-  --sky: #8ED2E9;
-  --green: #A9CCA0;
-  --blush: #D8A9BE;
-  --logo-w: clamp(11rem, 30vw, 17rem);
+  --iron-raised: #232323;
+  --gold: #f6e3a1;
+  --sky: #8ed2e9;
+  --green: #a9cca0;
+  --blush: #d8a9be;
+
+  --soft-iron: rgba(25, 25, 25, 0.74);
+  --muted-on-iron: #b8b3a7;
+
+  --font: "Inter", sans-serif;
+  --max-width: 1240px;
+  --gutter: 6vw;
+  --header-h: 6.2rem;
 }
 
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
 html,
 body {
-  margin: 0;
-  height: 100%;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 
 body {
+  margin: 0;
   background: var(--iron);
-  color: var(--cream);
-  font-family: "Inter", system-ui, sans-serif;
-  /* styleguide: everything lowercase (logo excepted) */
+  color: var(--iron);
+  font-family: var(--font);
+  /* Styleguide: all copy is lowercase. Logos and the written brand name keep their casing. */
   text-transform: lowercase;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-.page {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(2.5rem, 7svh, 4.5rem);
-  padding: 2rem 1rem;
-  text-align: center;
+a {
+  color: inherit;
 }
 
-/* Stacked logo: JONNY M. and backyard GOLF share the same width */
-.logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ---------- Logo (fixed brand asset — colors/proportions must not change) ---------- */
+
+.logo,
+.brand {
   text-transform: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  text-decoration: none;
+  color: var(--cream);
+  white-space: nowrap;
 }
 
 .logo img {
   display: block;
+  flex: none;
+}
+
+.logo .logo-x {
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Horizontal: sized off the JONNY M. cap height (1em). Images sit with their
+   bottom edge on the baseline, so backyard (and GOLF, same height, top-aligned
+   with it like in the brandbook) are shifted down by their descender. */
+.logo--header .logo-jm {
+  height: 1em;
+}
+
+.logo--header .logo-x {
+  font-size: 1.3em;
+  margin: 0 0.62em;
+}
+
+.logo--header .logo-backyard,
+.logo--header .logo-golf {
+  height: 1.51em;
+  position: relative;
+  top: 0.34em;
+}
+
+.logo--header .logo-golf {
+  margin-left: 0.3em;
+}
+
+/* Stacked: JONNY M. and backyard GOLF share the same width. */
+.logo--stacked {
+  --logo-w: clamp(11rem, 22vw, 16rem);
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo--stacked .logo-jm,
+.logo--stacked .logo-backyard-golf {
   width: var(--logo-w);
   height: auto;
 }
 
-.logo-x {
-  font-weight: 600;
-  line-height: 1;
+.logo--stacked .logo-x {
   font-size: calc(var(--logo-w) * 0.17);
   margin: calc(var(--logo-w) * 0.05) 0 calc(var(--logo-w) * 0.06);
 }
 
-.headline {
-  margin: 0;
-  font-size: clamp(2.5rem, 7vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+.logo--header {
+  font-size: 1rem;
 }
 
-/* 4-colour bar in logo order (G blush, O green, L sky, F gold) */
-.bar {
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--iron);
+  color: var(--cream);
+  background: var(--iron);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: transparent;
+  color: var(--iron);
+}
+
+.btn-gold {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--iron);
+}
+
+.btn-gold:hover,
+.btn-gold:focus-visible {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
   position: fixed;
+  top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 6px;
+  z-index: 100;
+  height: var(--header-h);
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0 var(--gutter);
+  background: var(--iron);
 }
 
-.bar span {
+.header-slogan {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+/* ---------- Letter 3D swap (hero tagline) ---------- */
+
+.l3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  line-height: 1.05;
+  cursor: default;
+}
+
+.l3-word {
+  display: inline-flex;
+}
+
+.l3-space {
+  white-space: pre;
+}
+
+.l3-break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+.l3-char {
+  position: relative;
+  display: inline-block;
+  height: var(--l3-h, 1.05em);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: translateZ(calc(var(--l3-h, 1.05em) * -0.5));
+}
+
+.l3-face {
+  display: block;
+  height: var(--l3-h, 1.05em);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  white-space: pre;
+}
+
+.l3-front {
+  transform: translateZ(calc(var(--l3-h, 1.05em) * 0.5));
+}
+
+.l3-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: rotateX(-90deg) translateZ(calc(var(--l3-h, 1.05em) * 0.5));
+}
+
+/* ---------- Hero ---------- */
+
+/* Headline and context line, centred above the offers. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--iron);
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 1.5rem) var(--gutter) 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Headline first, context line tight underneath, then a big gap to the menu */
+.hero-intro {
+  margin-bottom: clamp(4rem, 8svh, 5rem);
+}
+
+.hero-headline {
+  margin: 0;
+  color: var(--cream);
+  font-size: clamp(2.5rem, min(4vw, 6.4svh), 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-context {
+  margin: clamp(0.5rem, 1.2svh, 0.75rem) 0 0;
+  color: var(--muted-on-iron);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 480px) {
+  .hero-context {
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Hero (index.html): two levels. On top a large stage that says what this is –
+   indoor golf simulator – with video, a drawn shot tracer and simulator-style
+   shot data. Underneath four equal, scannable offer cards (name, one factual
+   line, price, arrow) that jump to the four sections. */
+.hero--sim {
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0.75rem;
+  text-align: left;
+  padding: var(--header-h) 0.75rem 0.75rem;
+}
+
+.hsim-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-height: clamp(16rem, 40svh, 48rem);
+  display: flex;
+  align-items: flex-end;
+  background: var(--iron-raised);
+}
+
+.hsim-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Darken towards the copy (bottom left) so the text always reads. */
+.hsim-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(25, 25, 25, 0.92) 0%, rgba(25, 25, 25, 0.55) 38%, rgba(25, 25, 25, 0.15) 70%),
+    linear-gradient(to right, rgba(25, 25, 25, 0.72) 0%, rgba(25, 25, 25, 0.35) 45%, rgba(25, 25, 25, 0) 65%);
+}
+
+/* Shot tracer: the ball flight draws itself, like on the simulator screen. */
+.hsim-tracer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* phones: the stage is too short for a flight next to the copy */
+@media (max-width: 560px) {
+  .hsim-tracer { display: none; }
+}
+
+.hsim-tracer-path {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 248, 238, 0.7));
+  animation: hsim-trace 5s cubic-bezier(0.3, 0.6, 0.4, 1) 0.6s infinite;
+}
+
+.hsim-tracer-ball {
+  fill: var(--cream);
+  opacity: 0;
+  filter: drop-shadow(0 0 8px rgba(255, 248, 238, 0.9));
+  animation: hsim-ball 5s linear 0.6s infinite;
+}
+
+@keyframes hsim-trace {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  40% { stroke-dashoffset: 0; opacity: 1; }
+  85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes hsim-ball {
+  0%, 38% { opacity: 0; }
+  42%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hsim-tracer-path { animation: none; stroke-dashoffset: 0; }
+  .hsim-tracer-ball { animation: none; opacity: 1; }
+}
+
+/* Simulator-style shot data, top right. */
+.hsim-stats {
+  position: absolute;
+  top: clamp(1rem, 3svh, 1.75rem);
+  right: clamp(1rem, 3vw, 2rem);
+  margin: 0;
+  display: flex;
+  gap: 1px;
+  background: rgba(255, 248, 238, 0.14);
+  border: 1px solid rgba(255, 248, 238, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hsim-stats div {
+  padding: 0.55rem 0.9rem;
+  background: rgba(25, 25, 25, 0.6);
+}
+
+.hsim-stats dt {
+  color: var(--muted-on-iron);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.hsim-stats dd {
+  margin: 0.1rem 0 0;
+  color: var(--cream);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.hsim-copy {
+  max-width: 56rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.hsim-kicker {
+  margin: 0 0 0.75rem;
+  color: var(--sky);
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.hsim-title {
+  margin: 0;
+  color: var(--cream);
+  font-size: clamp(2.4rem, min(5vw, 8svh), 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+@media (min-width: 561px) {
+  .hsim-title-line {
+    white-space: nowrap;
+  }
+}
+
+.hsim-lead {
+  margin: clamp(0.9rem, 2svh, 1.25rem) 0 0;
+  max-width: 32rem;
+  color: #cfcfcf;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.hsim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.25rem, 3svh, 1.75rem);
+}
+
+.hsim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border: 1.5px solid var(--sky);
+  border-radius: 2px;
+  background: var(--sky);
+  color: var(--iron);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hsim-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.hsim-btn:hover,
+.hsim-btn:focus-visible {
+  background: color-mix(in srgb, var(--sky) 70%, var(--cream));
+}
+
+.hsim-btn:hover svg,
+.hsim-btn:focus-visible svg {
+  transform: translateX(3px);
+}
+
+.hsim-btn--ghost {
+  border-color: rgba(255, 248, 238, 0.45);
+  background: rgba(25, 25, 25, 0.35);
+  color: var(--cream);
+}
+
+.hsim-btn--ghost:hover,
+.hsim-btn--ghost:focus-visible {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--iron);
+}
+
+/* Four offer cards, same structure each: accent line on top, title + short
+   line, then a footer set off by a hairline – price on the left, how it is
+   booked ("direkt buchbar" / "auf Anfrage") with an arrow on the right. */
+.hoffers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+.hoffer {
+  --offer-accent: var(--sky);
+  min-width: 0;
+}
+
+.hoffer--gold { --offer-accent: var(--gold); }
+.hoffer--blush { --offer-accent: var(--blush); }
+.hoffer--green { --offer-accent: var(--green); }
+
+.hoffer a {
+  --pad-x: clamp(1.25rem, 1.8vw, 2rem);
+  --pad-y: clamp(1.25rem, 3svh, 2rem);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: var(--pad-y) var(--pad-x);
+  border-top: 3px solid var(--offer-accent);
+  background: var(--iron-raised);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.hoffer a:hover,
+.hoffer a:focus-visible {
+  background: #2a2a2a;
+}
+
+/* key facts sit at the top, everything else is one block at the bottom */
+.hoffer-top {
+  margin-bottom: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* opening offers: label top right, regular price struck through next to the amount */
+.hoffer-badge {
+  flex: none;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--offer-accent);
+  color: var(--iron);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.hoffer-fact {
+  color: var(--muted-on-iron);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.hoffer-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hoffer-title.tr {
+  display: block;
+  font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+/* the whole card triggers the text roll, not only the title */
+.hoffer a:hover .tr-top .tr-char,
+.hoffer a:focus-visible .tr-top .tr-char {
+  transform: translateY(-100%);
+}
+
+.hoffer a:hover .tr-bottom .tr-char,
+.hoffer a:focus-visible .tr-bottom .tr-char {
+  transform: translateY(0);
+}
+
+.hoffer-sub {
+  /* always two lines tall, so the cards line up */
+  min-height: calc(2em * 1.4);
+  color: #cfcfcf;
+  font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.hoffer-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 248, 238, 0.12);
+}
+
+.hoffer-price {
+  display: flex;
+  flex-direction: column;
+  color: #cfcfcf;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.hoffer-price strong {
+  color: var(--cream);
+  font-size: clamp(1.3rem, 1.7vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoffer-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.hoffer-old {
+  color: var(--muted-on-iron);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+}
+
+.hoffer-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--offer-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hoffer-mode svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.hoffer a:hover .hoffer-mode svg,
+.hoffer a:focus-visible .hoffer-mode svg {
+  transform: translateX(4px);
+}
+
+@media (min-width: 901px) {
+  .hero--sim {
+    height: 100svh;
+    min-height: 34rem;
+    padding-left: 3.25rem;
+    padding-right: 3.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  /* half / half: stage on top, the four offer cards underneath */
+  .hsim-stage,
+  .hoffers {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .hoffer-title.tr {
+    font-size: clamp(1.5rem, min(2.1vw, 4.6svh), 2.6rem);
+  }
+
+  .hoffer-sub {
+    font-size: clamp(0.95rem, min(1.1vw, 2.1svh), 1.2rem);
+  }
+
+  .hoffer-price strong {
+    font-size: clamp(1.3rem, min(1.8vw, 3.6svh), 2.1rem);
+  }
+
+  /* the stage is only half as tall now: tighter copy */
+  .hsim-copy {
+    padding: clamp(1.25rem, 4svh, 3rem) clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .hsim-title {
+    font-size: clamp(2rem, min(4.4vw, 6.2svh), 4.5rem);
+  }
+
+  .hsim-kicker {
+    margin-bottom: clamp(0.4rem, 1.2svh, 0.75rem);
+  }
+
+  .hsim-lead {
+    margin-top: clamp(0.5rem, 1.4svh, 1.1rem);
+    font-size: clamp(1rem, min(1.3vw, 2.2svh), 1.25rem);
+  }
+
+  .hsim-actions {
+    margin-top: clamp(0.75rem, 2.2svh, 1.6rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .hoffers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hsim-stage {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    flex: none;
+  }
+
+  .hsim-stats div {
+    padding: 0.45rem 0.7rem;
+  }
+
+  .hsim-stats dd {
+    font-size: 0.95rem;
+  }
+}
+
+/* Phones: the whole hero fits on one screen – stage on top shrinks to what is
+   left, the four offers sit underneath as flat strips (title + price on one
+   line, the short line below), so all four are visible without scrolling. */
+@media (max-width: 560px) {
+  .hero--sim {
+    height: 100svh;
+    min-height: 34rem;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .hsim-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .hsim-copy {
+    padding: 1.1rem 1.1rem 1.2rem;
+  }
+
+  .hsim-kicker {
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .hsim-title {
+    font-size: clamp(1.75rem, min(9vw, 4.6svh), 2.6rem);
+  }
+
+  .hsim-lead {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .hsim-actions {
+    margin-top: 0.8rem;
+  }
+
+  .hsim-btn {
+    padding: 0.7rem 1.2rem;
+  }
+
+  .hsim-stats {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .hsim-stats div {
+    padding: 0.35rem 0.6rem;
+  }
+
+  .hsim-stats dt {
+    font-size: 0.62rem;
+  }
+
+  .hsim-stats dd {
+    font-size: 0.85rem;
+  }
+
+  /* keep only carry + ballspeed on phones */
+  .hsim-stats div:nth-child(3) {
+    display: none;
+  }
+
+  .hoffers {
+    flex: none;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  /* strips: only name + short line, arrow on the right – price, opening
+     label and how it is booked are in the section the strip jumps to */
+  .hoffer a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title mode"
+      "sub mode";
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.1rem;
+    padding: 0.65rem 1rem 0.7rem;
+    border-top: 0;
+    border-left: 3px solid var(--offer-accent);
+  }
+
+  .hoffer-top,
+  .hoffer-head,
+  .hoffer-foot {
+    display: contents;
+  }
+
+  .hoffer-fact,
+  .hoffer-badge,
+  .hoffer-price {
+    display: none;
+  }
+
+  .hoffer-title.tr {
+    grid-area: title;
+    font-size: 1.2rem;
+  }
+
+  .hoffer-sub {
+    grid-area: sub;
+    /* two lines on every strip, so all four are the same height */
+    min-height: calc(2em * 1.35);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  /* arrow only */
+  .hoffer-mode {
+    grid-area: mode;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .hoffer-mode svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}
+
+/* small phones (e.g. iPhone SE): drop the lead text so everything still fits */
+@media (max-width: 560px) and (max-height: 740px) {
+  .hsim-lead {
+    display: none;
+  }
+
+  .hsim-stats {
+    display: none;
+  }
+}
+
+
+.tr {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  /* tall enough for descenders (g, y, p) – the word clips at its line box */
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  text-decoration: none;
+  color: var(--iron);
+}
+
+.tr--gold { color: var(--gold); }
+.tr--green { color: var(--green); }
+.tr--blush { color: var(--blush); }
+.tr--cream { color: var(--cream); }
+.tr--sky { color: var(--sky); }
+
+.tr-word {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.tr-top {
+  display: block;
+}
+
+.tr-bottom {
+  position: absolute;
+  inset: 0;
+}
+
+.tr-char {
+  display: inline-block;
+  white-space: pre;
+  transition: transform 0.3s ease-in-out !important;
+}
+
+.tr-bottom .tr-char {
+  transform: translateY(100%);
+}
+
+.tr:hover .tr-top .tr-char,
+.tr:focus-visible .tr-top .tr-char {
+  transform: translateY(-100%);
+}
+
+.tr:hover .tr-bottom .tr-char,
+.tr:focus-visible .tr-bottom .tr-char {
+  transform: translateY(0);
+}
+
+/* ---------- Boxes ---------- */
+
+.screen {
+  padding: 1rem max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.row--single {
+  grid-template-columns: 1fr;
+}
+
+.box {
+  padding: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  border-radius: 2px;
+}
+
+/* Headline scales with the box itself (container units), not the window,
+   so it keeps the same proportion to its tile in every window size. */
+.box {
+  container-type: inline-size;
+}
+
+.box h2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.6rem, 8.5cqi, 2.7rem);
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.box p {
+  margin: 0 0 0.8rem;
+  color: var(--soft-iron);
+  max-width: 44ch;
+}
+
+.box p:last-child {
+  margin-bottom: 0;
+}
+
+.box p strong,
+.box .lead {
+  color: var(--iron);
+  font-weight: 700;
+}
+
+.box--gold { background: var(--gold); }
+.box--green { background: var(--green); }
+.box--blush { background: var(--blush); }
+.box--sky { background: var(--sky); }
+.box--cream { background: var(--cream); }
+
+.box--cream .booking-facts li::before {
+  color: var(--iron);
+}
+
+.box--iron {
+  background: var(--iron);
+  color: var(--cream);
+}
+
+.box--iron p,
+.box--iron .booking-facts {
+  color: var(--muted-on-iron);
+}
+
+.photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  aspect-ratio: 1 / 1;
+  background: rgba(25, 25, 25, 0.08);
+}
+
+.photo img,
+.photo video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.booking-facts {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.booking-facts li {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.booking-facts li::before {
+  content: "—";
+  color: var(--gold);
+}
+
+/* Centred boxes: content centred both ways */
+.box--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.box--center {
+  gap: 1.2rem;
+  padding: 2rem 2.2rem;
+}
+
+.box--center p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.box--center .btn {
+  margin-top: 0.8rem;
+}
+
+/* Tighter rhythm so text-heavy centred boxes stay (close to) square */
+.box--center p {
+  margin-bottom: 0.6rem;
+  text-wrap: pretty;
+}
+
+.box--center .booking-facts {
+  margin: 1rem 0 0.6rem;
+  gap: 0.25rem;
+}
+
+/* Facts list sits centred as a block, but its lines start flush left so the
+   dashes line up underneath each other. */
+.box--center .booking-facts {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.box--sky .booking-facts li::before,
+.box--gold .booking-facts li::before,
+.box--blush .booking-facts li::before,
+.box--green .booking-facts li::before {
+  color: var(--iron);
+}
+
+/* ---------- Full-bleed scenes (.pbox: Private Box, Golf Date) ----------
+   Edge to edge and at least one screen tall: video on one side, copy on the
+   dark ground on the other (.pbox--flip swaps them). The accent colour is
+   used sparingly (kicker, price, icons, button) and set per section with
+   .pbox--gold / --green / --blush; Open Sky is the default. */
+
+.screen.pbox {
+  --pbox-accent: var(--sky);
+  --pbox-line: rgba(255, 248, 238, 0.14);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 48fr 52fr;
+  min-height: 100svh;
+  background: var(--iron);
+  color: var(--cream);
+}
+
+.screen.pbox--gold { --pbox-accent: var(--gold); }
+.screen.pbox--green { --pbox-accent: var(--green); }
+.screen.pbox--blush { --pbox-accent: var(--blush); }
+
+.screen.pbox--flip {
+  grid-template-columns: 52fr 48fr;
+}
+
+.pbox--flip .pbox-media {
+  order: 2;
+}
+
+.pbox--flip .pbox-content {
+  justify-self: end;
+}
+
+.pbox-media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--iron-raised);
+}
+
+.pbox-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The copy column is a size container, so the headline scales with the
+   column (cqi) and long words like "lieblingsmenschen." always fit. */
+.pbox-content {
+  container-type: inline-size;
+  width: 100%;
+  align-self: center;
+  max-width: 50rem;
+  padding: calc(var(--header-h) + clamp(1rem, 3svh, 3rem)) clamp(2rem, 5vw, 6.5rem) clamp(1.25rem, 4svh, 3.5rem);
+}
+
+.pbox-content p {
+  margin: 0;
+}
+
+.pbox-kicker {
+  color: var(--pbox-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.pbox-title {
+  margin: clamp(0.5rem, 1.2svh, 1rem) 0 clamp(0.8rem, 2.4svh, 1.6rem);
+  font-size: clamp(2.1rem, min(10cqi, 6.5svh), 5.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.pbox-text {
+  max-width: 60ch;
+  color: var(--muted-on-iron);
+  font-size: clamp(0.98rem, min(1.1vw, 1.9svh), 1.08rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pbox-features {
+  list-style: none;
+  margin: clamp(1rem, 2.6svh, 2rem) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.pbox-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: clamp(0.5rem, 1.2svh, 0.85rem) 1rem;
+  border: 1px solid var(--pbox-line);
+  border-radius: 2px;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+/* Longer lists (6 items): plain two-column icon list instead of tiles */
+.pbox-features--list {
+  gap: clamp(0.55rem, 1.3svh, 0.9rem) 1.6rem;
+}
+
+.pbox-features--list li {
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+}
+
+.pbox-features svg,
+.pbox-btn svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pbox-features svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: var(--pbox-accent);
+}
+
+.pbox-price {
+  padding-top: clamp(1rem, 2.4svh, 1.6rem);
+  border-top: 1px solid var(--pbox-line);
+}
+
+.pbox-price-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.1rem;
+  row-gap: 0.2rem;
+}
+
+.pbox-price-amount {
+  color: var(--pbox-accent);
+  font-size: clamp(2.4rem, min(4vw, 6svh), 3.8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.pbox-price-from {
+  font-size: 0.36em;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.pbox-price-unit {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Opening offer: small label, the offer price big, the regular price
+   struck through next to it. */
+.pbox-content .pbox-price-badge {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  background: var(--pbox-accent);
+  color: var(--iron);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pbox-price-old {
+  color: var(--muted-on-iron);
+  font-size: clamp(1.5rem, min(2.2vw, 3.4svh), 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration-thickness: 2px;
+  white-space: nowrap;
+}
+
+.pbox-price-per {
+  display: block;
+  color: var(--muted-on-iron);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pbox-content .pbox-price-offer {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--pbox-accent);
+  border-radius: 2px;
+  color: var(--pbox-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.pbox-content .pbox-price-offer + .pbox-price-note {
+  margin-top: 0.7rem;
+}
+
+.pbox-content .pbox-price-note {
+  margin-top: 0.5rem;
+  color: var(--muted-on-iron);
+  font-size: 0.9rem;
+}
+
+.pbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.1rem, 2.6svh, 2rem);
+}
+
+.pbox-actions .pbox-btn {
+  margin-top: 0;
+}
+
+.pbox-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.1rem, 2.6svh, 2rem);
+  padding: clamp(0.85rem, 1.8svh, 1.1rem) 1.5rem;
+  border-radius: 2px;
+  background: var(--pbox-accent);
+  color: var(--iron);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.pbox-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 2;
+  transition: transform 0.2s ease;
+}
+
+.pbox-btn:hover,
+.pbox-btn:focus-visible {
+  background: color-mix(in srgb, var(--pbox-accent) 70%, var(--cream));
+}
+
+.pbox-btn:hover svg,
+.pbox-btn:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.pbox-btn--ghost {
+  background: transparent;
+  color: var(--cream);
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 238, 0.4);
+}
+
+.pbox-btn--ghost:hover,
+.pbox-btn--ghost:focus-visible {
+  background: rgba(255, 248, 238, 0.08);
+}
+
+.pbox-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.pbox-content .pbox-contact {
+  margin-top: 1.1rem;
+  color: var(--muted-on-iron);
+  font-size: 0.85rem;
+}
+
+.pbox-contact a {
+  color: var(--cream);
+  text-underline-offset: 3px;
+}
+
+/* Fade-up on scroll; only when script.js is running, so the copy never
+   stays hidden without it. */
+.has-reveal [data-reveal] > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.has-reveal [data-reveal].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+.has-reveal [data-reveal] > :nth-child(2) { transition-delay: 0.06s; }
+.has-reveal [data-reveal] > :nth-child(3) { transition-delay: 0.12s; }
+.has-reveal [data-reveal] > :nth-child(4) { transition-delay: 0.18s; }
+.has-reveal [data-reveal] > :nth-child(5) { transition-delay: 0.24s; }
+.has-reveal [data-reveal] > :nth-child(n + 6) { transition-delay: 0.3s; }
+
+/* Short desktop screens (small laptops): tighter rhythm, plain two-column
+   feature list and the opening offer next to the price, so the scenes still
+   fit one screen. */
+@media (min-width: 901px) and (max-height: 880px) {
+  .pbox-content {
+    padding-top: calc(var(--header-h) + 0.5rem);
+    padding-bottom: 0.75rem;
+  }
+
+  .pbox-title {
+    margin: 0.35rem 0 0.7rem;
+    font-size: clamp(1.9rem, min(9cqi, 6.6svh), 3.6rem);
+  }
+
+  .pbox-text {
+    font-size: 0.95rem;
+    line-height: 1.42;
+  }
+
+  .pbox-features,
+  .pbox-features--list {
+    margin: 0.8rem 0;
+    gap: 0.35rem 1.2rem;
+  }
+
+  .pbox-features li {
+    padding: 0;
+    border: 0;
+    font-size: 0.9rem;
+    align-items: flex-start;
+  }
+
+  .pbox-features svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .pbox-price {
+    padding-top: 0.8rem;
+  }
+
+  .pbox-price-amount {
+    font-size: clamp(2rem, 5.4svh, 2.8rem);
+  }
+
+  .pbox-content .pbox-price-offer {
+    margin-top: 0.4rem;
+    padding: 0.25rem 0.7rem;
+  }
+
+  .pbox-content .pbox-price-badge {
+    margin-bottom: 0.4rem;
+  }
+
+  .pbox-content .pbox-price-note,
+  .pbox-content .pbox-price-offer + .pbox-price-note {
+    margin-top: 0.3rem;
+  }
+
+  .pbox-actions,
+  .pbox-btn {
+    margin-top: 0.8rem;
+  }
+
+  .pbox-btn {
+    padding: 0.8rem 1.5rem;
+  }
+
+  .pbox-content .pbox-contact {
+    margin-top: 0.6rem;
+  }
+}
+
+/* Narrow desktops / tablets in landscape: give the copy more room */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .screen.pbox {
+    grid-template-columns: 42fr 58fr;
+  }
+
+  .screen.pbox--flip {
+    grid-template-columns: 58fr 42fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .screen.pbox {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    margin-bottom: 1rem;
+  }
+
+  /* On phones the offer comes first and its video follows, so a tap in the
+     hero menu lands on the copy, not on the video. */
+  .pbox-media,
+  .pbox--flip .pbox-media {
+    order: 2;
+    height: 58svh;
+  }
+
+  .pbox--flip .pbox-content {
+    justify-self: stretch;
+  }
+
+  .pbox-content {
+    padding: 2.4rem 1.5rem 3.2rem;
+  }
+
+  .pbox-title {
+    font-size: clamp(2rem, 9.6cqi, 3.4rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .pbox-features {
+    grid-template-columns: 1fr;
+  }
+
+  .pbox-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Footer */
+
+footer {
+  background: var(--iron);
+  color: var(--cream);
+  padding: 0 0 3rem;
+}
+
+.palette-bar {
+  display: flex;
+  height: 0.6rem;
+  margin-bottom: 5rem;
+}
+
+.palette-bar i {
   flex: 1;
 }
 
-.bar span:nth-child(1) { background: var(--blush); }
-.bar span:nth-child(2) { background: var(--green); }
-.bar span:nth-child(3) { background: var(--sky); }
-.bar span:nth-child(4) { background: var(--gold); }
+.palette-bar i:nth-child(1) { background: var(--blush); }
+.palette-bar i:nth-child(2) { background: var(--green); }
+.palette-bar i:nth-child(3) { background: var(--sky); }
+.palette-bar i:nth-child(4) { background: var(--gold); }
+
+.footer-sign {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 4rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.footer-grid h4 {
+  font-size: 0.9rem;
+  margin: 0 0 0.9rem;
+  font-weight: 700;
+}
+
+.footer-grid > div:nth-child(1) h4 { color: var(--blush); }
+.footer-grid > div:nth-child(2) h4 { color: var(--green); }
+.footer-grid > div:nth-child(3) h4 { color: var(--sky); }
+
+.footer-grid p,
+.footer-grid a {
+  color: var(--muted-on-iron);
+  text-decoration: none;
+  margin: 0 0 0.4rem;
+  display: block;
+}
+
+.footer-grid a:hover {
+  color: var(--cream);
+}
+
+/* Impressum: legal text keeps its normal casing (exception to the lowercase rule). */
+.footer-imprint {
+  text-transform: none;
+  border-top: 1px solid rgba(255, 248, 238, 0.14);
+  padding: 2rem 0 2.2rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted-on-iron);
+}
+
+.footer-imprint h4 {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.footer-imprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 1rem 3.5rem;
+}
+
+.footer-imprint p {
+  margin: 0;
+}
+
+.footer-imprint a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-imprint a:hover {
+  color: var(--cream);
+}
+
+@media (max-width: 900px) {
+  .footer-imprint-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-on-iron);
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 248, 238, 0.14);
+  padding-top: 1.6rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.footer-links a:hover {
+  color: var(--cream);
+}
+
+/* ---------- Responsive ---------- */
+
+/* ---------- Shop ---------- */
+
+.row--shop {
+  grid-template-columns: 1fr 1fr;
+}
+
+.product {
+  justify-content: flex-start;
+  gap: 1.2rem;
+  padding: 1.6rem;
+}
+
+.product-art {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-art svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(25, 25, 25, 0.18));
+}
+
+.product-meta p {
+  margin: 0 0 0.3rem;
+}
+
+.product-meta .btn {
+  margin-top: 0.8rem;
+}
+
+/* One-pager: every section is one full screen, scrolling snaps section by section (desktop only) */
+
+@media (min-width: 901px) and (min-height: 640px) {
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+  }
+
+  .hero,
+  .screen,
+  footer {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .screen {
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + 1rem);
+    justify-content: center;
+  }
+
+  /* Tiles stay square and centred; on short windows the row shrinks so a
+     pair of squares always fits the screen height. */
+  .screen .row {
+    width: 100%;
+    max-width: calc((100svh - var(--header-h) - 2rem) * 2 + 1rem);
+    margin: 0 auto;
+  }
+
+  /* Two equal columns; each tile is at least as tall as it is wide (square) and
+     both stretch together if the text needs more room, so photo and text box
+     are always exactly the same size. 100cqi = width of the row. */
+  .screen .row {
+    container-type: inline-size;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .screen .row > * {
+    aspect-ratio: auto;
+    min-height: calc((100cqi - 1rem) / 2);
+  }
+
+  .screen .row--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screen .row--single > * {
+    min-height: 0;
+  }
+
+
+  .row--shop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .product-art svg {
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .palette-bar {
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-sign {
+    margin-bottom: 2.5rem;
+  }
+
+  footer {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .logo--header {
+    font-size: 0.95rem;
+  }
+
+  .header-slogan {
+    font-size: 0.9rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+    .box {
+    padding: 1.8rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo--header {
+    font-size: 0.8rem;
+  }
+
+  .site-header {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+}
+
+/* ---------- Golf ball scrollbar (desktop) ---------- */
+
+.ballbar-hit,
+.ballbar-track,
+.ballbar-ball {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  html.is-dragging {
+    scroll-snap-type: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ballbar-hit,
+  .ballbar-track,
+  .ballbar-ball {
+    display: block;
+    position: fixed;
+    top: calc(var(--header-h) + 1.5rem);
+    bottom: 1.5rem;
+    right: 1.1rem;
+  }
+
+  .ballbar-hit {
+    width: 24px;
+    z-index: 105;
+    cursor: pointer;
+  }
+
+  .ballbar-track {
+    width: 2px;
+    right: calc(1.1rem + 11px);
+    background: var(--cream);
+    opacity: 0.85;
+    box-shadow: 0 0 0 1px rgba(25, 25, 25, 0.25);
+    pointer-events: none;
+  }
+
+  .ballbar-ball {
+    --rot: 0deg;
+    bottom: auto;
+    right: calc(1.1rem + 1px);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f4efe3 55%, #cfc8b8 100%);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    z-index: 106;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .ballbar-ball.is-grabbed {
+    cursor: grabbing;
+  }
+
+  .ballbar-ball::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background: radial-gradient(circle, rgba(25, 25, 25, 0.16) 0.9px, transparent 1.3px) 0 0 / 4.5px 4.5px;
+    transform: rotate(var(--rot));
+  }
+}
